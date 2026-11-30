@@ -13,7 +13,7 @@ The program displays a menu with three options. Users can record a workout by en
 
 ## System Architecture
 
-![System Architecture](architecture.png)
+https://app.diagrams.net/#G1FFk5LEsuTI6lbYVbXZSHtpOZTIfNSOjK#%7B%22pageId%22%3A%223S6waN6r6lfsQZrVWf6H%22%7D 
 
 ## Tech Stack
 
