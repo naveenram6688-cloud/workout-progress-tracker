@@ -1,157 +1,118 @@
 #!/bin/bash
 
-# Store all workout records in one CSV file.
-
-# CSV makes the information easy to save between program sessions
-
-# and allows workout data to be opened in spreadsheet programs.
-
+# Store completed workout records in a CSV file.
 FILE="workouts.csv"
 
-# Check whether the workout history file already exists.
+# Store scheduled workouts in a separate CSV file.
+SCHEDULE_FILE="scheduled_workouts.csv"
 
-# If it does not exist, create it and add column headings.
-
-# This prevents the program from trying to read or write to a missing file.
-
+# Create the workout history file if it does not exist.
 if [ ! -f "$FILE" ]; then
-
-    echo "Date,Exercise,Sets,Reps,Weight" > "$FILE"
-
+echo "Date,Exercise,Sets,Reps,Weight" > "$FILE"
 fi
 
-# Keep the program running until the user chooses the exit option.
+# Create the scheduled workout file if it does not exist.
+if [ ! -f "$SCHEDULE_FILE" ]; then
+echo "Date,Exercise,Sets,Reps,Weight" > "$SCHEDULE_FILE"
+fi
 
-# A loop allows users to record multiple workouts without restarting the script.
-
+# Keep the program running until the user chooses exit.
 while true
-
 do
+echo ""
+echo "=========================="
+echo " WORKOUT TRACKER"
+echo "=========================="
+echo "1. Record a workout"
+echo "2. View workout history"
+echo "3. Schedule a workout"
+echo "4. View scheduled workouts"
+echo "5. Exit"
+echo ""
 
-    # Display the main menu each time the loop starts.
+read -p "Choose an option: " choice
 
-    # Keeping the menu in one place avoids repeating the same code.
+case $choice in
 
-    echo ""
+1)
+# Collect workout information.
+read -p "Exercise name: " exercise
+read -p "Number of sets: " sets
+read -p "Reps per set: " reps
+read -p "Weight (lbs): " weight
 
-    echo "=========================="
+# Validate workout information.
+if [[ -z "$exercise" ]] ||
+[[ ! "$sets" =~ ^[0-9]+$ ]] ||
+[[ ! "$reps" =~ ^[0-9]+$ ]] ||
+[[ ! "$weight" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
 
-    echo "      WORKOUT TRACKER"
+echo "Invalid input. Please try again."
+continue
+fi
 
-    echo "=========================="
+# Get the current date.
+date=$(date +%Y-%m-%d)
 
-    echo "1. Record a workout"
+# Save the workout.
+echo "$date,$exercise,$sets,$reps,$weight" >> "$FILE"
 
-    echo "2. View workout history"
+echo "Workout successfully saved!"
+;;
 
-    echo "3. Exit"
+2)
+# Display completed workout history.
+echo ""
+echo "====== WORKOUT HISTORY ======"
+cat "$FILE"
+;;
 
-    echo ""
+3)
+# Collect information for a future workout.
+read -p "Workout date (YYYY-MM-DD): " scheduled_date
+read -p "Exercise name: " exercise
+read -p "Number of sets: " sets
+read -p "Reps per set: " reps
+read -p "Weight (lbs): " weight
 
-    # Ask the user which action they want to perform.
+# Validate the scheduled date.
+formatted_date=$(date -d "$scheduled_date" +%Y-%m-%d 2>/dev/null)
 
-    read -p "Choose an option: " choice
+if [[ "$formatted_date" != "$scheduled_date" ]] ||
+[[ "$scheduled_date" < "$(date +%Y-%m-%d)" ]] ||
+[[ -z "$exercise" ]] ||
+[[ ! "$sets" =~ ^[0-9]+$ ]] ||
+[[ ! "$reps" =~ ^[0-9]+$ ]] ||
+[[ ! "$weight" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
 
-    # Use a case statement to run the section that matches the user's choice.
+echo "Invalid input. Please try again."
+continue
+fi
 
-    case $choice in
+# Save the scheduled workout.
+echo "$scheduled_date,$exercise,$sets,$reps,$weight" >> "$SCHEDULE_FILE"
 
-        1)
+echo "Workout successfully scheduled!"
+;;
 
-            # Collect the information needed to save a workout.
+4)
+# Display all upcoming scheduled workouts.
+echo ""
+echo "====== SCHEDULED WORKOUTS ======"
+cat "$SCHEDULE_FILE"
+;;
 
-            # Each exercise record includes sets, reps, and weight.
+5)
+# Exit the program.
+echo "Thanks for using Workout Tracker!"
+break
+;;
 
-            read -p "Exercise name: " exercise
+*)
+# Handle invalid menu selections.
+echo "Invalid option. Choose 1, 2, 3, 4, or 5."
+;;
 
-            read -p "Number of sets: " sets
-
-            read -p "Reps per set: " reps
-
-            read -p "Weight (lbs): " weight
-
-            # Validate the information before saving it.
-
-            # Exercise names cannot be empty, and sets and reps must be whole numbers.
-
-            # Weight can be a whole number or a decimal.
-
-            # This helps prevent incorrect information from entering the CSV file.
-
-            if [[ ! "$sets" =~ ^[0-9]+$ ]] ||
-
-               [[ ! "$reps" =~ ^[0-9]+$ ]] ||
-
-               [[ ! "$weight" =~ ^[0-9]+([.][0-9]+)?$ ]] ||
-
-               [[ -z "$exercise" ]]; then
-
-                # If any input is invalid, display an error and return to the menu.
-
-                # The continue command prevents invalid information from being saved.
-
-                echo "Invalid input. Please try again."
-
-                continue
-
-            fi
-
-            # Automatically get the current date when the workout is recorded.
-
-            # This allows the user to organize and review workouts by date.
-
-            date=$(date +%Y-%m-%d)
-
-            # Append the new workout to the CSV file.
-
-            # The >> operator adds a new row without deleting previous workouts.
-
-            echo "$date,$exercise,$sets,$reps,$weight" >> "$FILE"
-
-            # Confirm that the workout was saved successfully.
-
-            echo "Workout successfully saved!"
-
-            ;;
-
-        2)
-
-            # Display all previously recorded workouts.
-
-            # Reading from the CSV file allows workout history to remain available
-
-            # even after the program has been closed and reopened.
-
-            echo ""
-
-            echo "====== WORKOUT HISTORY ======"
-
-            cat "$FILE"
-
-            ;;
-
-        3)
-
-            # Display an exit message and stop the loop.
-
-            # The break command ends the program instead of returning to the menu.
-
-            echo "Thanks for using Workout Tracker!"
-
-            break
-
-            ;;
-
-        *)
-
-            # Handle menu selections that are not 1, 2, or 3.
-
-            # This keeps unexpected choices from causing the program to crash.
-
-            echo "Invalid option. Choose 1, 2, or 3."
-
-            ;;
-
-    esac
+esac
 
 done
