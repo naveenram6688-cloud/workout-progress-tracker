@@ -41,17 +41,25 @@ chmod +x workout.sh
 
 ./workout.sh
 
-## Example Input and Output
+##Example Input and Output
+The program displays a menu with 5 options 
+1. Record a workout
+2. View workout history 
+3. Schedule a workout 
+4. View scheduled workouts 
+5. Exit 
 
 Add an example of the program running in the terminal.
-
+Date, exercise, sets, reps, weight 
+2026-12-01, Bench Press, 3, 10, 135
 ## Roadmap
 
 - [x] Create Bash script
 - [x] Create GitHub repository
 - [x] Upload project files
-- [ ] Complete README
-- [ ] Add system architecture diagram
+- [x] Complete README
+- [x] Add system architecture diagram
+- [x] Add workout scheduling feature 
 - [ ] Record video walkthrough
 
 ## Demo
