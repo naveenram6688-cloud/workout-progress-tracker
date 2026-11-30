@@ -9,7 +9,7 @@ Keeping track of workouts can be difficult. This project provides a simple way t
 
 ## How It Works
 
-The program uses a Bash script to let users interact with a workout tracking system through the terminal. Users can run the script and use its available features to track workout information.
+The program displays a menu with three options. Users can record a workout by entering wotkout info, view their previous workout history, or exit the program. The script allows users to track their workouts directly through the terminal. 
 
 ## System Architecture
 
