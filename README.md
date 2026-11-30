@@ -20,7 +20,6 @@ https://app.diagrams.net/#G1FFk5LEsuTI6lbYVbXZSHtpOZTIfNSOjK#%7B%22pageId%22%3A%
 - Bash
 - Linux
 - Ubuntu
-- Git
 - GitHub
 
 ## Setup Instructions
@@ -60,8 +59,8 @@ Date, exercise, sets, reps, weight
 - [x] Complete README
 - [x] Add system architecture diagram
 - [x] Add workout scheduling feature 
-- [ ] Record video walkthrough
+- [x] Record video walkthrough
 
 ## Demo
 
-Video walkthrough: Add your video link here.
+Video walkthrough: https://youtu.be/poPVyvDPcfE 
